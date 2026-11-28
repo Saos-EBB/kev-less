@@ -76,6 +76,7 @@ export default defineConfig({
         // lab copies to experiment on (src/lab/), not linked from anywhere
         adhdLab: root("adhdLab.html"),
         lessLab: root("lessLab.html"),
+        tryout: root("tryout.html"), // scroll-experience lab (src/tryout/)
         impressum: root("impressum.html"),
         datenschutz: root("datenschutz.html"),
         yourbrand: root("yourbrand/index.html"),
