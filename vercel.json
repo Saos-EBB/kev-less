@@ -26,6 +26,10 @@
     {
       "source": "/adhdActivated/:path*",
       "destination": "/adhdActivated"
+    },
+    {
+      "source": "/adhdLab/:path*",
+      "destination": "/adhdLab"
     }
   ]
 }

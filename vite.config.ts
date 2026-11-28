@@ -2,6 +2,7 @@ import { defineConfig, type Connect } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 import { fetchContributions } from "./api/_contributions.ts";
+import { fetchHours } from "./api/_hours.ts";
 
 const root = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -14,6 +15,7 @@ const siteRoutes: Connect.NextHandleFunction = (req, res, next) => {
     return;
   }
   if (/^\/adhdActivated\/.+/.test(path)) req.url = "/adhdActivated.html";
+  if (/^\/adhdLab\/.+/.test(path)) req.url = "/adhdLab.html"; // lab copy, see src/lab/
   next();
 };
 
@@ -42,6 +44,12 @@ export default defineConfig({
           res.setHeader("content-type", "application/json");
           res.end(JSON.stringify(data));
         });
+        server.middlewares.use("/api/hours", async (_req, res) => {
+          const data = await fetchHours().catch(() => null);
+          res.statusCode = data ? 200 : 502;
+          res.setHeader("content-type", "application/json");
+          res.end(JSON.stringify(data));
+        });
       },
     },
   ],
@@ -65,6 +73,9 @@ export default defineConfig({
         links: root("links.html"),
         ctLook: root("ct-look.html"),
         adhdActivated: root("adhdActivated.html"),
+        // lab copies to experiment on (src/lab/), not linked from anywhere
+        adhdLab: root("adhdLab.html"),
+        lessLab: root("lessLab.html"),
         impressum: root("impressum.html"),
         datenschutz: root("datenschutz.html"),
         yourbrand: root("yourbrand/index.html"),
