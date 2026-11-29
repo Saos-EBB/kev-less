@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kevin Schaberl</title>
+    <!-- colorway before first paint (see src/me/look.ts) -->
+    <script>try{var l=new URLSearchParams(location.search).get("look")||localStorage.getItem("kev-look");if(/^(sumi|blut|welle|gift)$/.test(l))document.documentElement.dataset.look=l}catch(e){}</script>
+  </head>
+  <body>
+    <main id="me"></main>
+    <footer class="me-footer">
+      <nav class="me-looks" aria-label="Farbwelt"></nav>
+      <nav class="me-legal">
+        <a href="/legacy">ältere Versionen</a>
+        <a href="/impressum">Impressum</a>
+        <a href="/datenschutz">Datenschutz</a>
+      </nav>
+    </footer>
+    <script type="module" src="/src/me/main.ts"></script>
+  </body>
+</html>

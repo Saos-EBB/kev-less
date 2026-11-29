@@ -8,7 +8,7 @@ const root = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 const siteRoutes: Connect.NextHandleFunction = (req, res, next) => {
   const path = (req.url ?? "/").split(/[?#]/)[0];
-  if (path === "/" || path === "/agressiveIntro") {
+  if (path === "/agressiveIntro") {
     res.statusCode = 302;
     res.setHeader("location", "/adhdActivated");
     res.end();
@@ -69,6 +69,9 @@ export default defineConfig({
         warn(warning);
       },
       input: {
+        // the new page (src/me/) and the list of the old versions
+        index: root("index.html"),
+        legacy: root("legacy.html"),
         lessAdhd: root("lessAdhd.html"),
         links: root("links.html"),
         ctLook: root("ct-look.html"),
