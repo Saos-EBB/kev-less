@@ -1,6 +1,7 @@
 import { defineConfig, type Connect } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
+import { execSync } from "node:child_process";
 import { fetchContributions } from "./api/_contributions.ts";
 import { fetchHours } from "./api/_hours.ts";
 
@@ -8,6 +9,7 @@ const root = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 const siteRoutes: Connect.NextHandleFunction = (req, res, next) => {
   const path = (req.url ?? "/").split(/[?#]/)[0];
+  // the new page lives at /me until it replaces the start page (then: drop "/" here and in vercel.json)
   if (path === "/" || path === "/agressiveIntro") {
     res.statusCode = 302;
     res.setHeader("location", "/adhdActivated");
@@ -32,6 +34,23 @@ export default defineConfig({
       name: "site-routes",
       configureServer: (server) => { server.middlewares.use(siteRoutes); },
       configurePreviewServer: (server) => { server.middlewares.use(siteRoutes); },
+    },
+    // The contact section of the new page (src/me/contact.ts) shows this repo's
+    // real history: the last commits, read once per build. HTML in subjects is escaped.
+    {
+      name: "git-log",
+      resolveId: (id) => (id === "virtual:git-log" ? "\0virtual:git-log" : null),
+      load(id) {
+        if (id !== "\0virtual:git-log") return null;
+        let out = "";
+        try { out = execSync("git log -n 14 --no-merges --format=%h%x09%cI%x09%s", { encoding: "utf8" }); } catch { /* no git: empty log */ }
+        const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+        const commits = out.trim().split("\n").filter(Boolean).map((l) => {
+          const [hash, date, ...rest] = l.split("\t");
+          return { hash, date, subject: esc(rest.join("\t")) };
+        });
+        return `export default ${JSON.stringify(commits)};`;
+      },
     },
     // `npm run dev` has no Vercel functions — serve /api/contributions
     // from the same code the Vercel route uses (api/contributions.ts).
@@ -69,6 +88,9 @@ export default defineConfig({
         warn(warning);
       },
       input: {
+        // the new page (src/me/) and the list of the old versions
+        me: root("me.html"),
+        legacy: root("legacy.html"),
         lessAdhd: root("lessAdhd.html"),
         links: root("links.html"),
         ctLook: root("ct-look.html"),
@@ -76,6 +98,7 @@ export default defineConfig({
         // lab copies to experiment on (src/lab/), not linked from anywhere
         adhdLab: root("adhdLab.html"),
         lessLab: root("lessLab.html"),
+        tryout: root("tryout.html"), // scroll-experience lab (src/tryout/)
         impressum: root("impressum.html"),
         datenschutz: root("datenschutz.html"),
         yourbrand: root("yourbrand/index.html"),
