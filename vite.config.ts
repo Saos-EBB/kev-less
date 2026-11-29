@@ -14,6 +14,7 @@ const root = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 // dist/ (see "page-urls" below), so the live URLs never depend on the folders.
 const PAGES: Record<string, string> = {
   me: "pages/me", // the new page, until it replaces the start page
+  mockup: "pages/mockup", // /me with the living background, to compare
   legacy: "pages/legacy", // list of the old versions
   lessAdhd: "pages/lessAdhd",
   adhdActivated: "pages/adhdActivated",
