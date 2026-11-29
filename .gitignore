@@ -32,3 +32,5 @@ CLAUDE.md
 
 # originals for tools/stylize.sh (photos of me/my son stay off git)
 assets/raw/
+# segmentation model for tools/cutout.mjs (downloaded on first run)
+tools/.cache/
