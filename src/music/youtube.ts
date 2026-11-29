@@ -1,7 +1,7 @@
 import "./music.css";
 import { createDancer } from "./dancer";
 import { UI } from "../i18n/ui";
-import { grantConsent, hasConsent } from "../consent";
+import { grantConsent, hasConsent } from "../core/consent";
 
 // Header play button for the "beim Bauen" playlist. Nothing from YouTube
 // is in the DOM until the visitor agrees (see the consent notice below):

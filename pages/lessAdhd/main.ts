@@ -1,42 +1,41 @@
-// LAB COPY of src/main.ts (forked 2026-11-28) for experimenting; the live page is /lessAdhd.
 // First: sets <html lang/dir> from the stored language before anything renders.
-import { LANG_AI } from "../i18n";
-import { UI } from "../i18n/ui";
-import { renderLangSwitch, initLangSwitch } from "../i18n/switcher";
-import roomSvg from "../assets/room.svg?raw";
+import { LANG_AI } from "../../src/i18n";
+import { UI } from "../../src/i18n/ui";
+import { renderLangSwitch, initLangSwitch } from "../../src/i18n/switcher";
+import roomSvg from "../../src/assets/room.svg?raw";
 import "@fontsource-variable/jetbrains-mono";
-import "../style.css";
-import "../reading.css";
-import "../i18n/i18n.css";
+import "../../src/core/style.css";
+import "../../src/core/reading.css";
+import "../../src/i18n/i18n.css";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Cloth } from "../hero/cloth";
-import { cvSections, trackElevatorPerspective } from "../about/elevator";
-import { renderAboutBlocks, renderAboutFooter, initCvLinks } from "../about/about-blocks";
-import { initYoutubeButton } from "../music/youtube";
-import { initThemeToggle } from "../theme/theme";
-import { initLegalOverlay } from "../legal/legal-overlay";
-import { initEngineering } from "../engineering";
-import { initCarousel } from "../projects/carousel";
-import { initCatalog, renderCatalog } from "../projects/catalog";
-import { initArcade, renderArcade } from "../projects/arcade";
-import { bigPhone, hasBigCard, initBigCards } from "../projects/big-cards";
-import { projectCards } from "../projects/projects-data";
-import { groupTagsHtml, renderProjectCard, renderProjectTeaser } from "../projects/project-cards";
-import { initFacetOverlay } from "../projects/facet-overlay";
-import { initContact, getContactRevealScrollY } from "../contact/contact";
-import { initScrollProgress } from "../scroll/progress";
-import { initEdgeNav } from "../scroll/edge-nav";
-import { initBoxToGridTransition } from "../scroll/transition";
-import { mountSaosLoader } from "../intro/saos-intro";
-import { LITE, LITE_QUERY, makeHeightOnlyResizeFilter, viewportHeight } from "../viewport";
-import { closeProjectSheet, initProjectSheet } from "../projects/project-sheet";
-import { initProjectWheel } from "../projects/project-wheel";
-import { mountFaceVisuals } from "../projects/face-dots-site";
-import { HERO_NAMES } from "../hero/hero-names";
-import { startNameTypewriter } from "../hero/name-typewriter";
-import { hexToRgb } from "../colors";
+import { Cloth } from "../../src/hero/cloth";
+import { cvSections, trackElevatorPerspective } from "../../src/about/elevator";
+import { renderAboutBlocks, renderAboutFooter, initCvLinks } from "../../src/about/about-blocks";
+import { initYoutubeButton } from "../../src/music/youtube";
+import { initThemeToggle } from "../../src/theme/theme";
+import { initLegalOverlay } from "../../src/legal/legal-overlay";
+import { initEngineering } from "../../src/engineering";
+import { initCarousel } from "../../src/projects/carousel";
+import { initCatalog, renderCatalog } from "../../src/projects/catalog";
+import { initArcade, renderArcade } from "../../src/projects/arcade";
+import { bigPhone, hasBigCard, initBigCards } from "../../src/projects/big-cards";
+import { projectCards } from "../../src/projects/projects-data";
+import { groupTagsHtml, renderProjectCard, renderProjectTeaser } from "../../src/projects/project-cards";
+import { initFacetOverlay } from "../../src/projects/facet-overlay";
+import { initContact, getContactRevealScrollY } from "../../src/contact/contact";
+import { initScrollProgress } from "../../src/scroll/progress";
+import { initEdgeNav } from "../../src/scroll/edge-nav";
+import { initBoxToGridTransition } from "../../src/scroll/transition";
+import { mountSaosLoader } from "../../src/intro/saos-intro";
+import { LITE, LITE_QUERY, makeHeightOnlyResizeFilter, viewportHeight } from "../../src/core/viewport";
+import { closeProjectSheet, initProjectSheet } from "../../src/projects/project-sheet";
+import { initProjectWheel } from "../../src/projects/project-wheel";
+import { mountFaceVisuals } from "../../src/projects/face-dots-site";
+import { HERO_NAMES } from "../../src/hero/hero-names";
+import { startNameTypewriter } from "../../src/hero/name-typewriter";
+import { hexToRgb } from "../../src/core/colors";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -542,7 +541,7 @@ document.fonts.ready.then(refreshHeroName);
 // Local font playground (src/dev/font-tool.ts); only on `npm run dev`,
 // the whole branch drops out of the production build.
 if (import.meta.env.DEV) {
-  import("../dev/font-tool").then((m) =>
+  import("../../src/dev/font-tool").then((m) =>
     m.mountFontTool(() => {
       fitProjectsTitles();
       refreshHeroName();

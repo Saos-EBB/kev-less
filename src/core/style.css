@@ -1116,7 +1116,7 @@ button:focus-visible {
     max-width: 50%;
     aspect-ratio: 5 / 3;
     margin: 0 auto 0.5rem;
-    background-image: url("./assets/relief/saos-shade.webp");
+    background-image: url("../assets/relief/saos-shade.webp");
     background-size: 100% 100%;
   }
   :root:not(.force-motion) .carousel-stage {

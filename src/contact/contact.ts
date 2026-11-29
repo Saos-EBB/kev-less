@@ -20,8 +20,8 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type Lenis from "lenis";
-import { TIMINGS } from "../timings";
-import { LITE } from "../viewport";
+import { TIMINGS } from "../core/timings";
+import { LITE } from "../core/viewport";
 import { BENTO_MIN_WIDTH_PX } from "../projects/carousel";
 import { applyMouseForce, makeBody, stepPhysics, type PhysicsBody } from "./contact-physics";
 import { mountRaygunButton } from "../raygun/raygun";

@@ -34,3 +34,6 @@ CLAUDE.md
 assets/raw/
 # segmentation model for tools/cutout.mjs (downloaded on first run)
 tools/.cache/
+
+# local font picker (src/dev/font-tool.ts, dev only): personal-use/trial fonts, never in git
+dev-fonts/

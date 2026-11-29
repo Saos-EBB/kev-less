@@ -9,7 +9,7 @@
 
 import type Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { viewportHeight } from "../viewport";
+import { viewportHeight } from "../core/viewport";
 import { ABOUT } from "./about-content";
 
 // The CV facts — sourced from b2b-cv's lib/portfolio/career.ts (CAREER,

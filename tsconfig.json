@@ -20,5 +20,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "packages", "api"]
+  "include": ["src", "pages", "packages", "api"],
+  // separate React app with its own JSX/alias setup, type-checked by Vite only (as before the move)
+  "exclude": ["pages/yourbrand"]
 }

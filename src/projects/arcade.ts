@@ -4,7 +4,7 @@
 // the Grundlagen widget) and jumps to the picked game there; the widget
 // still asks for CheerpJ consent itself before anything loads.
 
-import { LITE } from "../viewport";
+import { LITE } from "../core/viewport";
 import "./arcade.css";
 import { UI } from "../i18n/ui";
 import { displayText, esc, indexLine, type ProjectCard } from "./project-cards";

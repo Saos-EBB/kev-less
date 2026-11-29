@@ -30,8 +30,8 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { TIMINGS } from "../timings";
-import { viewportHeight } from "../viewport";
+import { TIMINGS } from "../core/timings";
+import { viewportHeight } from "../core/viewport";
 import { BENTO_MIN_WIDTH_PX } from "../projects/carousel";
 
 gsap.registerPlugin(ScrollTrigger);

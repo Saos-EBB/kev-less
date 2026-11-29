@@ -18,7 +18,7 @@
 
 import "./renderer.css";
 import { UI } from "../../i18n/ui";
-import { LITE } from "../../viewport";
+import { LITE } from "../../core/viewport";
 import { loadCranium } from "./renderer-models/cranium";
 
 interface Model {
