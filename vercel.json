@@ -2,6 +2,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/",
+      "destination": "/adhdActivated",
+      "permanent": false
+    },
+    {
       "source": "/agressiveIntro",
       "destination": "/adhdActivated",
       "permanent": true

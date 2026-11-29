@@ -9,7 +9,8 @@ const root = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 const siteRoutes: Connect.NextHandleFunction = (req, res, next) => {
   const path = (req.url ?? "/").split(/[?#]/)[0];
-  if (path === "/agressiveIntro") {
+  // the new page lives at /me until it replaces the start page (then: drop "/" here and in vercel.json)
+  if (path === "/" || path === "/agressiveIntro") {
     res.statusCode = 302;
     res.setHeader("location", "/adhdActivated");
     res.end();
@@ -88,7 +89,7 @@ export default defineConfig({
       },
       input: {
         // the new page (src/me/) and the list of the old versions
-        index: root("index.html"),
+        me: root("me.html"),
         legacy: root("legacy.html"),
         lessAdhd: root("lessAdhd.html"),
         links: root("links.html"),
