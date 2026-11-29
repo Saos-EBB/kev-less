@@ -90,6 +90,7 @@ export default defineConfig({
       input: {
         // the new page (src/me/) and the list of the old versions
         me: root("me.html"),
+        mockup: root("mockup.html"), // /me with the living background, to compare
         legacy: root("legacy.html"),
         lessAdhd: root("lessAdhd.html"),
         links: root("links.html"),
