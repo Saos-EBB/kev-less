@@ -12,6 +12,8 @@ kev.dev itself is "All rights reserved" (see `LICENSE`). The parts below are
 | `lenis`, `react`, `react-dom`, `zustand`, `lucide-react`, `leo-profanity`, `three` | MIT |
 | `@fontsource/caveat-brush` | OFL-1.1 (font) / MIT (package) |
 | `@fontsource-variable/jetbrains-mono` | OFL-1.1 (font) / MIT (package) |
+| `@fontsource/dela-gothic-one` | OFL-1.1 (font) / MIT (package) |
+| `@fontsource/noto-sans-jp` | OFL-1.1 (font) / MIT (package) |
 
 Full license texts ship with each package in `node_modules/<package>/`.
 

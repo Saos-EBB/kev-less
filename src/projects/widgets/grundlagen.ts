@@ -12,7 +12,7 @@ import { runJava, warmUp, writeFiles, type JavaProcess } from "./java-runner";
 import { Terminal } from "./terminal";
 import type { ProjectCard } from "../project-cards";
 import { UI } from "../../i18n/ui";
-import { grantConsent, hasConsent } from "../../consent";
+import { grantConsent, hasConsent } from "../../core/consent";
 import { localizeNote } from "./grundlagen-i18n";
 
 import masterMindSrc from "../../../java/MasterMind.java?raw";

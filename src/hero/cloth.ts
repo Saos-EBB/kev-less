@@ -6,8 +6,8 @@
 // and the "velocity" falls out of (current - previous) each step. This
 // is what makes constraint relaxation cheap and unconditionally stable.
 
-import { TIMINGS } from "../timings";
-import { COLORS, hexToRgb } from "../colors";
+import { TIMINGS } from "../core/timings";
+import { COLORS, hexToRgb } from "../core/colors";
 import { DRIFT_ENABLED, makeGridDrift } from "./cloth-drift"; // cloth-drift
 import {
   PULLS_ENABLED,

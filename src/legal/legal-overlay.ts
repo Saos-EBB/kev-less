@@ -16,7 +16,7 @@ import type Lenis from "lenis";
 import { UI } from "../i18n/ui";
 import { LANG } from "../i18n";
 import { DATENSCHUTZ, IMPRESSUM } from "./legal-content";
-import { hasConsent, revokeConsent, type ConsentId } from "../consent";
+import { hasConsent, revokeConsent, type ConsentId } from "../core/consent";
 
 // The privacy policy's "withdraw consent" rows (slot .legal-consents in
 // legal-content.ts): current state per feature plus a withdraw button.

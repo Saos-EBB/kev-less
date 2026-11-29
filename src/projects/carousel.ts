@@ -30,8 +30,8 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type Lenis from "lenis";
-import { TIMINGS } from "../timings";
-import { viewportHeight } from "../viewport";
+import { TIMINGS } from "../core/timings";
+import { viewportHeight } from "../core/viewport";
 
 gsap.registerPlugin(ScrollTrigger);
 

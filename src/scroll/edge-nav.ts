@@ -14,8 +14,8 @@
 // separate scroll source for the scroll-position half.
 
 import type Lenis from "lenis";
-import { TIMINGS } from "../timings";
-import { LITE } from "../viewport";
+import { TIMINGS } from "../core/timings";
+import { LITE } from "../core/viewport";
 
 export function initEdgeNav(lenis: Lenis) {
   const header = document.querySelector<HTMLElement>(".site-header");

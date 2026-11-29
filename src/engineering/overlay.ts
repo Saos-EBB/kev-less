@@ -9,7 +9,7 @@
 
 import "./engineering.css";
 import { LANG, live } from "../i18n";
-import { LITE } from "../viewport";
+import { LITE } from "../core/viewport";
 import type { EngRoute } from "./index";
 import type { EngFlow, EngNode, EngProject, EngStep, Text } from "./types";
 import { kevdev } from "./data/kevdev";

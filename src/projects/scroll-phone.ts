@@ -9,7 +9,7 @@
 // and out and says which card is current (carousel.ts). Desktop only —
 // the big cards don't exist under LITE.
 
-import { hexToRgb } from "../colors";
+import { hexToRgb } from "../core/colors";
 import "./scroll-phone.css";
 
 export const reduced = () =>

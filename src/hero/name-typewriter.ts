@@ -5,7 +5,7 @@
 // main.ts) so only the text content changes here; onTextChange is the
 // hook that re-rasterizes it onto the cloth's texture.
 import { HERO_NAMES } from "./hero-names";
-import { TIMINGS } from "../timings";
+import { TIMINGS } from "../core/timings";
 
 export function startNameTypewriter(
   el: HTMLElement,

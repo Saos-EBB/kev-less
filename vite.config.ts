@@ -2,13 +2,38 @@ import { defineConfig, type Connect } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 import { execSync } from "node:child_process";
+import { mkdirSync, renameSync, rmSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fetchContributions } from "./api/_contributions.ts";
 import { fetchHours } from "./api/_hours.ts";
 
 const root = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
-const siteRoutes: Connect.NextHandleFunction = (req, res, next) => {
-  const path = (req.url ?? "/").split(/[?#]/)[0];
+// Every page lives in its own folder under pages/ (index.html + its own code).
+// URL name -> folder. The build writes each page back to <URL name>.html in
+// dist/ (see "page-urls" below), so the live URLs never depend on the folders.
+const PAGES: Record<string, string> = {
+  me: "pages/me", // the new page, until it replaces the start page
+  legacy: "pages/legacy", // list of the old versions
+  lessAdhd: "pages/lessAdhd",
+  adhdActivated: "pages/adhdActivated",
+  links: "pages/links",
+  "ct-look": "pages/ct-look",
+  saos: "pages/saos",
+  notHosted: "pages/notHosted",
+  impressum: "pages/legal/impressum",
+  datenschutz: "pages/legal/datenschutz",
+  // labs to experiment on, not linked from anywhere
+  adhdLab: "pages/labs/adhdLab",
+  lessLab: "pages/labs/lessLab",
+  tryout: "pages/labs/tryout",
+  // separate React app, served at /yourbrand/
+  "yourbrand/index": "pages/yourbrand",
+};
+
+// dev serves the sources (pages/<folder>/index.html), preview the build (dist/<name>.html)
+const siteRoutes = (built: boolean): Connect.NextHandleFunction => (req, res, next) => {
+  const [path, query = ""] = (req.url ?? "/").split(/(?=[?#])/);
   // the new page lives at /me until it replaces the start page (then: drop "/" here and in vercel.json)
   if (path === "/" || path === "/agressiveIntro") {
     res.statusCode = 302;
@@ -16,14 +41,16 @@ const siteRoutes: Connect.NextHandleFunction = (req, res, next) => {
     res.end();
     return;
   }
-  if (/^\/adhdActivated\/.+/.test(path)) req.url = "/adhdActivated.html";
-  if (/^\/adhdLab\/.+/.test(path)) req.url = "/adhdLab.html"; // lab copy, see src/lab/
+  // same rewrites as vercel.json: sub-paths of these pages load the page itself
+  let name = path.replace(/^\//, "").replace(/\.html$/, "").replace(/\/$/, "");
+  const sub = /^(adhdActivated|adhdLab)\/.+/.exec(name);
+  if (sub) name = sub[1];
+  if (name === "yourbrand") name = "yourbrand/index";
+  if (PAGES[name]) req.url = built ? `/${name}.html${query}` : `/${PAGES[name]}/index.html${query}`;
   next();
 };
 
-// Impressum/Datenschutz are separate static pages (full reload, no
-// client-side router in this project), so they need their own entries —
-// Vite only builds index.html by default.
+// No client-side router: every page is its own Rollup entry (full reload).
 export default defineConfig({
   // Tailwind only matters for the YourBrand sub-app (yourbrand/), whose
   // stylesheet is the only one importing it.
@@ -32,10 +59,10 @@ export default defineConfig({
     // The same routes as vercel.json, for `npm run dev` and `npm run preview`.
     {
       name: "site-routes",
-      configureServer: (server) => { server.middlewares.use(siteRoutes); },
-      configurePreviewServer: (server) => { server.middlewares.use(siteRoutes); },
+      configureServer: (server) => { server.middlewares.use(siteRoutes(false)); },
+      configurePreviewServer: (server) => { server.middlewares.use(siteRoutes(true)); },
     },
-    // The contact section of the new page (src/me/contact.ts) shows this repo's
+    // The contact section of the new page (pages/me/contact.ts) shows this repo's
     // real history: the last commits, read once per build. HTML in subjects is escaped.
     {
       name: "git-log",
@@ -50,6 +77,21 @@ export default defineConfig({
           return { hash, date, subject: esc(rest.join("\t")) };
         });
         return `export default ${JSON.stringify(commits)};`;
+      },
+    },
+    // Vite writes dist/pages/<folder>/index.html; move each page to the URL
+    // name it always had (dist/me.html, dist/yourbrand/index.html, …).
+    {
+      name: "page-urls",
+      apply: "build",
+      writeBundle(options) {
+        const out = options.dir ?? root("dist");
+        for (const [name, dir] of Object.entries(PAGES)) {
+          const to = join(out, `${name}.html`);
+          mkdirSync(dirname(to), { recursive: true });
+          renameSync(join(out, dir, "index.html"), to);
+        }
+        rmSync(join(out, "pages"), { recursive: true, force: true });
       },
     },
     // `npm run dev` has no Vercel functions — serve /api/contributions
@@ -74,7 +116,7 @@ export default defineConfig({
   ],
   resolve: {
     // b2b-cv's import paths ("@/lib/..."), pointing at the copied sources.
-    alias: { "@": root("yourbrand/src") },
+    alias: { "@": root("pages/yourbrand/src") },
   },
   oxc: {
     jsx: { runtime: "automatic" },
@@ -87,25 +129,10 @@ export default defineConfig({
         if (warning.code === "MODULE_LEVEL_DIRECTIVE") return;
         warn(warning);
       },
-      input: {
-        // the new page (src/me/) and the list of the old versions
-        me: root("me.html"),
-        legacy: root("legacy.html"),
-        lessAdhd: root("lessAdhd.html"),
-        links: root("links.html"),
-        ctLook: root("ct-look.html"),
-        adhdActivated: root("adhdActivated.html"),
-        // lab copies to experiment on (src/lab/), not linked from anywhere
-        adhdLab: root("adhdLab.html"),
-        lessLab: root("lessLab.html"),
-        tryout: root("tryout.html"), // scroll-experience lab (src/tryout/)
-        impressum: root("impressum.html"),
-        datenschutz: root("datenschutz.html"),
-        yourbrand: root("yourbrand/index.html"),
-        saos: root("saos.html"),
-        notHosted: root("notHosted.html"),
-      },
-      // saos.html's skull variant imports src/main.ts too, so main's
+      input: Object.fromEntries(
+        Object.entries(PAGES).map(([name, dir]) => [name.replace("/index", ""), root(`${dir}/index.html`)]),
+      ),
+      // the saos page's skull variant imports the lessAdhd page's main.ts too, so main's
       // modules are shared between two entries. By default Rolldown then
       // parks its runtime helpers in the yourbrand entry chunk and main
       // imports them from there — which boots the YourBrand React app on

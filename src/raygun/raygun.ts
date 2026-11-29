@@ -22,7 +22,7 @@ import {
   socialCirclePositions,
 } from "./raygun-geometry";
 import { UI } from "../i18n/ui";
-import { COLORS, hexToRgb } from "../colors";
+import { COLORS, hexToRgb } from "../core/colors";
 
 export interface RaygunItem {
   href: string;

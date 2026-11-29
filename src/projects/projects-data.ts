@@ -441,7 +441,7 @@ const cards: ProjectCard[] = [
       },
       {
         does: "Eine gepinnte Fahrt durch einen Schacht aus CSS-3D-Wänden; am Ende der Zoom in den Monitor, dessen Gitter nahtlos zum Projekte-Grid wird.",
-        files: ["about/elevator.ts", "scroll/transition.ts", "viewport.ts"],
+        files: ["about/elevator.ts", "scroll/transition.ts", "core/viewport.ts"],
         reuse: "Das Muster für jede Pin-Szene: eine eigene, gescrubbte Timeline, gemessen an der 100vh-Sonde statt an innerHeight.",
       },
       {
@@ -456,7 +456,7 @@ const cards: ProjectCard[] = [
       },
       {
         does: "Impressum und Datenschutz als Overlay über der Seite — Musik, Theme und Scrollposition bleiben; die alten Adressen leiten dorthin um.",
-        files: ["legal/legal-content.ts", "legal/legal-overlay.ts", "impressum.html"],
+        files: ["legal/legal-content.ts", "legal/legal-overlay.ts", "pages/legal/impressum/index.html"],
         reuse: "Ein Overlay für jeden rechtlichen Text: der Inhalt steht in legal-content.ts, die Seite drumherum bleibt stehen.",
       },
       {
@@ -483,7 +483,7 @@ const cards: ProjectCard[] = [
         name: "Mobile",
         line: "Eine eigene Seite fürs Handy, nicht der Desktop in klein.",
         does: "Unter 900 px Breite oder 760 px Höhe lädt eine eigene Lite-Variante: kein 3D-Aufzug, kein Monitor-Zoom, kein gepinntes Karussell — ein flaches Grid, die Projekte als Liste, ein Tipp öffnet das Projekt als Sheet. Das Tuch rechnet am Handy mit weniger als halb so vielen Knoten.",
-        files: ["viewport.ts", "main.ts", "projects/project-sheet.ts", "hero/cloth.ts"],
+        files: ["core/viewport.ts", "pages/lessAdhd/main.ts", "projects/project-sheet.ts", "hero/cloth.ts"],
         reuse: "viewportHeight(): eine 100vh-Sonde statt innerHeight — Pins sitzen richtig, auch wenn die Adressleiste ein- und ausfährt.",
         pros: [
           "Alles ist da — jedes Projekt, jede Live-Demo, nur ohne die teuren Szenen",

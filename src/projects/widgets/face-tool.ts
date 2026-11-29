@@ -11,7 +11,7 @@
 
 import "./face-tool.css";
 import { UI } from "../../i18n/ui";
-import { grantConsent, hasConsent } from "../../consent";
+import { grantConsent, hasConsent } from "../../core/consent";
 import type { ProjectCard } from "../project-cards";
 import { createFaceDots, loadImage, photoToFace } from "../../../packages/face-dots/src";
 import { FACES, PROCESS_OPTIONS, faceUrl, type FaceId } from "../face-dots-site";
