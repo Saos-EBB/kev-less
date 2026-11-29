@@ -29,3 +29,6 @@ docs/
 scripts/
 CLAUDE.md
 .claude/
+
+# originals for tools/stylize.sh (photos of me/my son stay off git)
+assets/raw/
