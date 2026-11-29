@@ -1,6 +1,7 @@
 import { defineConfig, type Connect } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
+import { execSync } from "node:child_process";
 import { fetchContributions } from "./api/_contributions.ts";
 import { fetchHours } from "./api/_hours.ts";
 
@@ -32,6 +33,23 @@ export default defineConfig({
       name: "site-routes",
       configureServer: (server) => { server.middlewares.use(siteRoutes); },
       configurePreviewServer: (server) => { server.middlewares.use(siteRoutes); },
+    },
+    // The contact section of the new page (src/me/contact.ts) shows this repo's
+    // real history: the last commits, read once per build. HTML in subjects is escaped.
+    {
+      name: "git-log",
+      resolveId: (id) => (id === "virtual:git-log" ? "\0virtual:git-log" : null),
+      load(id) {
+        if (id !== "\0virtual:git-log") return null;
+        let out = "";
+        try { out = execSync("git log -n 14 --no-merges --format=%h%x09%cI%x09%s", { encoding: "utf8" }); } catch { /* no git: empty log */ }
+        const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+        const commits = out.trim().split("\n").filter(Boolean).map((l) => {
+          const [hash, date, ...rest] = l.split("\t");
+          return { hash, date, subject: esc(rest.join("\t")) };
+        });
+        return `export default ${JSON.stringify(commits)};`;
+      },
     },
     // `npm run dev` has no Vercel functions — serve /api/contributions
     // from the same code the Vercel route uses (api/contributions.ts).
