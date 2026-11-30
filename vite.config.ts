@@ -2,7 +2,7 @@ import { defineConfig, type Connect } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 import { execSync } from "node:child_process";
-import { mkdirSync, renameSync, rmSync } from "node:fs";
+import { mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fetchContributions } from "./api/_contributions.ts";
 import { fetchHours } from "./api/_hours.ts";
@@ -63,19 +63,44 @@ export default defineConfig({
       configureServer: (server) => { server.middlewares.use(siteRoutes(false)); },
       configurePreviewServer: (server) => { server.middlewares.use(siteRoutes(true)); },
     },
+    // /mockup runs /me's code over a different background, so it needs /me's
+    // header, sections and footer too: its placeholder comment gets them from
+    // pages/me/index.html (one copy of the markup and texts).
+    {
+      name: "mockup-markup",
+      transformIndexHtml: {
+        order: "pre",
+        handler(html, ctx) {
+          if (!ctx.filename.replace(/\\/g, "/").endsWith("pages/mockup/index.html")) return html;
+          const me = readFileSync(root("pages/me/index.html"), "utf8").match(/<header class="me-bar me-bar--top">[\s\S]*?<\/footer>/)![0];
+          return html.replace("<!-- me-markup -->", () => me);
+        },
+      },
+    },
     // The contact section of the new page (pages/me/contact.ts) shows this repo's
     // real history: the last commits, read once per build. HTML in subjects is escaped.
+    // Vercel builds from `git clone --depth=10`, so 10 is what's there; with
+    // merges in those 10 levels the log simply shows a line or two less.
+    // The time is formatted here, in Vienna time, whatever the build machine's zone.
     {
       name: "git-log",
       resolveId: (id) => (id === "virtual:git-log" ? "\0virtual:git-log" : null),
       load(id) {
         if (id !== "\0virtual:git-log") return null;
         let out = "";
-        try { out = execSync("git log -n 14 --no-merges --format=%h%x09%cI%x09%s", { encoding: "utf8" }); } catch { /* no git: empty log */ }
+        try { out = execSync("git log -n 10 --no-merges --format=%h%x09%cI%x09%s", { encoding: "utf8" }); } catch { /* no git: empty log */ }
         const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+        // dd.mm.yyyy HH:MM, put together from the parts so no locale punctuation sneaks in
+        const fmt = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Europe/Vienna", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+        });
+        const when = (iso: string) => {
+          const p = Object.fromEntries(fmt.formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+          return `${p.day}.${p.month}.${p.year} ${p.hour}:${p.minute}`;
+        };
         const commits = out.trim().split("\n").filter(Boolean).map((l) => {
-          const [hash, date, ...rest] = l.split("\t");
-          return { hash, date, subject: esc(rest.join("\t")) };
+          const [hash, iso, ...rest] = l.split("\t");
+          return { hash, when: when(iso), subject: esc(rest.join("\t")) };
         });
         return `export default ${JSON.stringify(commits)};`;
       },
