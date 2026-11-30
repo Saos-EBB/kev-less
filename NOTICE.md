@@ -93,6 +93,7 @@ Full license texts ship with each package in `node_modules/<package>/`.
 | `public/images/raygun.png`, `laser_gun.png`, `social-mail.png`, `social-phone.png` | CC0 |
 | `public/images/social-github.svg` | GitHub logo, trademark of GitHub, Inc., used only as a link icon |
 | `public/sounds/railgun.mp3` | CC0 |
+| `assets/styled/great-wave-*.webp` | Katsushika Hokusai, "Under the Wave off Kanagawa" (ca. 1830–32), The Metropolitan Museum of Art, H. O. Havemeyer Collection, public domain (Met Open Access, CC0), https://www.metmuseum.org/art/collection/search/45434. Sky cut away by `tools/great-wave.py`. |
 
 ## Services
 
