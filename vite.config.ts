@@ -64,16 +64,16 @@ export default defineConfig({
       configurePreviewServer: (server) => { server.middlewares.use(siteRoutes(true)); },
     },
     // /mockup runs /me's code over a different background, so it needs /me's
-    // sections too: its empty <main id="me"> gets the one from pages/me/index.html
-    // (one copy of the markup and texts).
+    // header, sections and footer too: its placeholder comment gets them from
+    // pages/me/index.html (one copy of the markup and texts).
     {
       name: "mockup-markup",
       transformIndexHtml: {
         order: "pre",
         handler(html, ctx) {
           if (!ctx.filename.replace(/\\/g, "/").endsWith("pages/mockup/index.html")) return html;
-          const me = readFileSync(root("pages/me/index.html"), "utf8").match(/<main id="me">[\s\S]*?<\/main>/)![0];
-          return html.replace('<main id="me"></main>', () => me);
+          const me = readFileSync(root("pages/me/index.html"), "utf8").match(/<header class="me-bar me-bar--top">[\s\S]*?<\/footer>/)![0];
+          return html.replace("<!-- me-markup -->", () => me);
         },
       },
     },
