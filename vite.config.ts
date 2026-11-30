@@ -79,17 +79,28 @@ export default defineConfig({
     },
     // The contact section of the new page (pages/me/contact.ts) shows this repo's
     // real history: the last commits, read once per build. HTML in subjects is escaped.
+    // Vercel builds from `git clone --depth=10`, so 10 is what's there; with
+    // merges in those 10 levels the log simply shows a line or two less.
+    // The time is formatted here, in Vienna time, whatever the build machine's zone.
     {
       name: "git-log",
       resolveId: (id) => (id === "virtual:git-log" ? "\0virtual:git-log" : null),
       load(id) {
         if (id !== "\0virtual:git-log") return null;
         let out = "";
-        try { out = execSync("git log -n 14 --no-merges --format=%h%x09%cI%x09%s", { encoding: "utf8" }); } catch { /* no git: empty log */ }
+        try { out = execSync("git log -n 10 --no-merges --format=%h%x09%cI%x09%s", { encoding: "utf8" }); } catch { /* no git: empty log */ }
         const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+        // dd.mm.yyyy HH:MM, put together from the parts so no locale punctuation sneaks in
+        const fmt = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Europe/Vienna", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+        });
+        const when = (iso: string) => {
+          const p = Object.fromEntries(fmt.formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+          return `${p.day}.${p.month}.${p.year} ${p.hour}:${p.minute}`;
+        };
         const commits = out.trim().split("\n").filter(Boolean).map((l) => {
-          const [hash, date, ...rest] = l.split("\t");
-          return { hash, date, subject: esc(rest.join("\t")) };
+          const [hash, iso, ...rest] = l.split("\t");
+          return { hash, when: when(iso), subject: esc(rest.join("\t")) };
         });
         return `export default ${JSON.stringify(commits)};`;
       },
