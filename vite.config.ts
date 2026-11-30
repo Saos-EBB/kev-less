@@ -2,7 +2,7 @@ import { defineConfig, type Connect } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 import { execSync } from "node:child_process";
-import { mkdirSync, renameSync, rmSync } from "node:fs";
+import { mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fetchContributions } from "./api/_contributions.ts";
 import { fetchHours } from "./api/_hours.ts";
@@ -62,6 +62,20 @@ export default defineConfig({
       name: "site-routes",
       configureServer: (server) => { server.middlewares.use(siteRoutes(false)); },
       configurePreviewServer: (server) => { server.middlewares.use(siteRoutes(true)); },
+    },
+    // /mockup runs /me's code over a different background, so it needs /me's
+    // sections too: its empty <main id="me"> gets the one from pages/me/index.html
+    // (one copy of the markup and texts).
+    {
+      name: "mockup-markup",
+      transformIndexHtml: {
+        order: "pre",
+        handler(html, ctx) {
+          if (!ctx.filename.replace(/\\/g, "/").endsWith("pages/mockup/index.html")) return html;
+          const me = readFileSync(root("pages/me/index.html"), "utf8").match(/<main id="me">[\s\S]*?<\/main>/)![0];
+          return html.replace('<main id="me"></main>', () => me);
+        },
+      },
     },
     // The contact section of the new page (pages/me/contact.ts) shows this repo's
     // real history: the last commits, read once per build. HTML in subjects is escaped.
