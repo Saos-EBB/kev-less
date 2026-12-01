@@ -6,6 +6,7 @@ import { mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fetchContributions } from "./api/_contributions.ts";
 import { fetchHours } from "./api/_hours.ts";
+import { buildTree, listHtml, sanitize } from "./pages/me/journey-tree/data.ts";
 
 const root = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -77,6 +78,35 @@ export default defineConfig({
         },
       },
     },
+    // The journey tree of /me (pages/me/journey-tree/): data/journey/history.json,
+    // sanitized (only what may be shown, see data.ts), as "virtual:journey";
+    // and the same tree as a nested list where index.html says
+    // <!-- journey-tree --> (levels 1 + 2, German), so it reads without JS.
+    // Runs after "mockup-markup", so /mockup's copy of /me gets the list too.
+    // [KEVIN: …] placeholders stay in dev only (marked there), the build drops them.
+    (() => {
+      const HISTORY = root("data/journey/history.json");
+      let dev = true;
+      const journey = (keepPlaceholders: boolean) => sanitize(JSON.parse(readFileSync(HISTORY, "utf8")), { keepPlaceholders });
+      return {
+        name: "journey-tree",
+        configResolved(config: { command: string }) { dev = config.command === "serve"; },
+        resolveId: (id: string) => (id === "virtual:journey" ? "\0virtual:journey" : null),
+        load(this: { addWatchFile(f: string): void }, id: string) {
+          if (id !== "\0virtual:journey") return null;
+          this.addWatchFile(HISTORY);
+          return `export default ${JSON.stringify(journey(dev))};`;
+        },
+        transformIndexHtml: {
+          order: "pre" as const,
+          handler(html: string) {
+            if (!html.includes("<!-- journey-tree -->")) return html;
+            const tree = buildTree(journey(false).knoten, { level: 2 });
+            return html.replace("<!-- journey-tree -->", () => `<ul class="jtree-list">${listHtml(tree, "de")}</ul>`);
+          },
+        },
+      };
+    })(),
     // The contact section of the new page (pages/me/contact.ts) shows this repo's
     // real history: the last commits, read once per build. HTML in subjects is escaped.
     // Vercel builds from `git clone --depth=10`, so 10 is what's there; with
