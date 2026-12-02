@@ -8,6 +8,7 @@
 // flows, from its own chunk.
 
 import type { EngFlow, EngProject, EngStep } from "../engineering/types";
+import { hasEngineering } from "../engineering";
 import { esc, type ProjectCard } from "./project-cards";
 import { fitText, whenProjectsNear } from "./big-cards";
 import { LANG, pick, type Lang } from "../i18n";
@@ -192,6 +193,8 @@ function ride(el: HTMLElement, P: EngProject, phone: Phone, at: number): (p: num
   const toast = app.querySelector<HTMLElement>(".tb-toast")!;
   const count = el.querySelector<HTMLElement>(".tb-count")!;
   const href = (f: EngFlow) => `#eng/tschobbo/${f.id}`;
+  // The link into the engineering overlay, only while it is enabled.
+  const open = (f: EngFlow) => (hasEngineering("tschobbo") ? `<a class="tb-open" href="${href(f)}">${esc(tx("open"))}</a>` : "");
 
   track.innerHTML = steps
     .map((s, i) =>
@@ -262,13 +265,13 @@ function ride(el: HTMLElement, P: EngProject, phone: Phone, at: number): (p: num
         <p class="tb-where tb-where--ai">${esc(tx("ai"))} · ${s.k + 1} / ${AI_STEPS.length} · ${esc(tx("from"))} „${esc(pick(s.flow.title).split(":")[0])}“</p>
         <h4>${esc(pick(s.ai.title))}</h4>
         <p>${esc(pick(s.ai.plain))}</p>
-        <a class="tb-open" href="${href(s.flow)}">${esc(tx("open"))}</a>`;
+        ${open(s.flow)}`;
     } else {
       info.innerHTML = `
         <p class="tb-where">${esc(tx("station"))} ${i + 1} / ${STATIONS.length} · ${esc(tx("pipeline"))}</p>
         <h4>${esc(pick(s.flow.title))}</h4>
         <ol>${s.flow.steps.map((x) => `<li${aiNodes.has(x.node) ? ' class="is-ai"' : ""}>${esc(pick(x.title))}</li>`).join("")}</ol>
-        <a class="tb-open" href="${href(s.flow)}">${esc(tx("open"))}</a>`;
+        ${open(s.flow)}`;
       // Without motion the station shows all its steps at once.
       sub = reduced() ? s.flow.steps.length - 1 : 0;
       paintSub();

@@ -7,6 +7,7 @@
 // The graph's data (nodes, flows, texts) is the overlay's own chunk.
 
 import type { EngFlow, EngProject } from "../engineering/types";
+import { hasEngineering } from "../engineering";
 import { esc, TENANT_MODULES, type ProjectCard } from "./project-cards";
 import { fitText, whenProjectsNear } from "./big-cards";
 import { LANG, pick, type Lang } from "../i18n";
@@ -182,6 +183,8 @@ function ride(el: HTMLElement, card: ProjectCard, P: EngProject, phone: Phone, a
     return `<span class="yb-chip" style="--lc: ${l.color}">${esc(pick(n.label))} · ${esc(pick(l.label))}</span>`;
   };
   const href = (flow: string, step?: number) => `#eng/yourbrand/${flow}${step ? `/${step}` : ""}`;
+  // Links into the engineering overlay only while it is enabled.
+  const eng = hasEngineering("yourbrand");
 
   // --- the graph: layer = column, order = row, edges = consecutive steps
   const edges: [string, string][] = [];
@@ -298,7 +301,7 @@ function ride(el: HTMLElement, card: ProjectCard, P: EngProject, phone: Phone, a
       <p>${esc(pick(st.plain))}</p>
       <p class="yb-chips">${chip(s.node)}</p>
       <ol>${s.flow.steps.map((x, j) => `<li${j === s.k ? ' class="is-on"' : ""}>${esc(pick(x.title))}</li>`).join("")}</ol>
-      <a class="yb-open" href="${href(s.flow.id, s.k + 1)}">${esc(tx("open"))}</a>`;
+      ${eng ? `<a class="yb-open" href="${href(s.flow.id, s.k + 1)}">${esc(tx("open"))}</a>` : ""}`;
     segs.querySelectorAll<HTMLElement>("button").forEach((b, j) => {
       const at = flows.indexOf(s.flow);
       b.classList.toggle("is-on", j === at);
@@ -313,7 +316,7 @@ function ride(el: HTMLElement, card: ProjectCard, P: EngProject, phone: Phone, a
       <p class="yb-where">${esc(pick(layer.get(n.layer)!.label))}</p>
       <h4>${esc(pick(n.label))}</h4>
       <p>${esc(tx("offRide"))}</p>
-      <p class="yb-chips">${ins.map((f) => `<a class="yb-chip" href="${href(f.id)}">${esc(pick(f.title))}</a>`).join("")}</p>`;
+      <p class="yb-chips">${ins.map((f) => (eng ? `<a class="yb-chip" href="${href(f.id)}">${esc(pick(f.title))}</a>` : `<span class="yb-chip">${esc(pick(f.title))}</span>`)).join("")}</p>`;
     fitText(panel);
   };
 

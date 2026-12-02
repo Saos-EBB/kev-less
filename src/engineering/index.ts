@@ -8,11 +8,18 @@
 
 import type Lenis from "lenis";
 
+// Hidden: the overlay is out of date and no longer maintained. Code and data
+// stay (the YourBrand/TschoBBo phone cards read src/engineering/data/), but
+// nothing opens it: hasEngineering() is false, so no entry point renders,
+// and an old #eng/… link is dropped silently and lands on the normal page.
+// true brings everything back.
+export const ENGINEERING_ENABLED = false;
+
 // Projects that have flows.
 const PROJECTS = ["yourbrand", "tschobbo", "kevdev"];
 
 export function hasEngineering(project: string): boolean {
-  return PROJECTS.includes(project);
+  return ENGINEERING_ENABLED && PROJECTS.includes(project);
 }
 
 export function engHref(project: string, flow?: string): string {
@@ -33,6 +40,14 @@ function currentRoute(): EngRoute | null {
 }
 
 export function initEngineering(lenis: Lenis) {
+  if (!ENGINEERING_ENABLED) {
+    const drop = () => {
+      if (location.hash.startsWith("#eng")) history.replaceState(null, "", location.pathname + location.search);
+    };
+    window.addEventListener("hashchange", drop);
+    drop();
+    return;
+  }
   let overlay: Promise<typeof import("./overlay")> | null = null;
   let isOpen = false;
   let wasStoppedBeforeOpen = false;

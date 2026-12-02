@@ -25,11 +25,12 @@ const siteRoutes = (built: boolean): Connect.NextHandleFunction => (req, res, ne
     res.end();
     return;
   }
-  // same redirects as vercel.json: the old graph pages are the engineering overlay now
+  // same redirects as vercel.json: the old graph pages go to the projects
+  // (the engineering overlay that replaced them is hidden)
   const graph = /^\/graph\/(yourbrand|tschobbo|kevdev)(\.html)?$/.exec(path);
   if (graph) {
     res.statusCode = 301;
-    res.setHeader("location", `/lessAdhd#eng/${graph[1]}`);
+    res.setHeader("location", "/lessAdhd#projects");
     res.end();
     return;
   }

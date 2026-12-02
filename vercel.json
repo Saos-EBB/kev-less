@@ -14,12 +14,12 @@
     },
     {
       "source": "/graph/:id(yourbrand|tschobbo|kevdev)",
-      "destination": "/lessAdhd#eng/:id",
+      "destination": "/lessAdhd#projects",
       "permanent": true
     },
     {
       "source": "/graph/:id(yourbrand|tschobbo|kevdev).html",
-      "destination": "/lessAdhd#eng/:id",
+      "destination": "/lessAdhd#projects",
       "permanent": true
     }
   ]
