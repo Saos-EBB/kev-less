@@ -89,7 +89,7 @@ const B2B_PAGE: ProjectWidget = {
     el.classList.add("b2b-frame-host");
     const frame = document.createElement("iframe");
     frame.className = "b2b-frame";
-    frame.src = "/yourbrand/";
+    frame.src = "https://yourbrand-concept.vercel.app/";
     frame.title = `YourBrand — ${UI.b2bTitle}`;
     el.appendChild(frame);
   },
