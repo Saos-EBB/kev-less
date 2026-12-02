@@ -8,11 +8,11 @@ Live: https://kev-less.vercel.app/lessAdhd
 |---|---|
 | `/lessAdhd` | die Seite |
 | `/lessAdhd#projects` | springt direkt zu den Projekten |
-| `/lessAdhd#eng/<projekt>[/<flow>[/<schritt>]]` | Engineering-Overlay für `yourbrand`, `tschobbo`, `kevdev` |
+| `/lessAdhd#eng/…` | ausgeblendet: der alte Hash wird still entfernt, man landet auf der Seite |
 | `/lessAdhd#impressum`, `#datenschutz` | Rechtliches als Overlay |
 | `/lessLab` | Experimentier-Kopie der Seite, nirgends verlinkt |
 | `/` | leitet auf `/lessAdhd` weiter |
-| `/graph/yourbrand`, `/graph/tschobbo`, `/graph/kevdev` | alte Graph-Seiten, leiten dauerhaft auf `#eng/<id>` weiter |
+| `/graph/yourbrand`, `/graph/tschobbo`, `/graph/kevdev` | alte Graph-Seiten, leiten dauerhaft auf `/lessAdhd#projects` weiter |
 | `/api/contributions`, `/api/hours` | Vercel-Funktionen (siehe unten) |
 
 ## Die Idee
@@ -46,7 +46,7 @@ Auf der Legacy-Seite steht sie als „die ruhigere Variante“ neben der lauten 
 - `renderer.ts`: eigener Wireframe-3D-Renderer auf Canvas 2D (Perspektive, Rotation, Tiefenschattierung).
 - `face-tool.ts` + `packages/face-dots/`: Foto freistellen (MediaPipe, komplett im Browser) und als Punkt-/ASCII-Raster darstellen.
 
-**Engineering-Overlay** (`src/engineering/`). Hash-Routing `#eng/<projekt>[/<flow>[/<schritt>]]`; `index.ts` ist nur der Router, Overlay, Daten und CSS sind ein eigener Chunk, der beim ersten Öffnen lädt. Die Kanten des Modul-Graphen werden nicht gezeichnet, sondern aus aufeinanderfolgenden Schritten der Flows abgeleitet. Die Code-Auszüge in `data/*-code.ts` sind wörtlich aus den öffentlichen Repos an einem festen Commit geschnitten (das Schnitt-Skript liegt nicht im Repo).
+**Engineering-Overlay** (`src/engineering/`), ausgeblendet: Der Code bleibt, `ENGINEERING_ENABLED = false` in `src/engineering/index.ts` schaltet alle Einstiege ab (Graph-Kacheln, „Im Engineering-Graph öffnen“ auf den Handy-Karten) und entfernt alte `#eng/…`-Hashes. Die Daten unter `data/` lesen die YourBrand- und TschoBBo-Handy-Karten weiterhin. Hash-Routing `#eng/<projekt>[/<flow>[/<schritt>]]`; `index.ts` ist nur der Router, Overlay, Daten und CSS sind ein eigener Chunk, der beim ersten Öffnen lädt. Die Kanten des Modul-Graphen werden nicht gezeichnet, sondern aus aufeinanderfolgenden Schritten der Flows abgeleitet. Die Code-Auszüge in `data/*-code.ts` sind wörtlich aus den öffentlichen Repos an einem festen Commit geschnitten (das Schnitt-Skript liegt nicht im Repo).
 
 **Einwilligung** (`src/core/consent.ts`). YouTube-Player, CheerpJ und das MediaPipe-Modell laden erst nach einem Hinweis direkt am Feature; widerrufbar über die Datenschutz-Seite.
 
@@ -60,7 +60,7 @@ Auf der Legacy-Seite steht sie als „die ruhigere Variante“ neben der lauten 
 
 **Pro**
 - Vier Laufzeit-Abhängigkeiten (`gsap`, `lenis`, `@mediapipe/tasks-vision`, eine Schrift); der Einstiegs-Chunk der Seite ist 15 kB, der geteilte Seitencode 382 kB (138 kB gzip).
-- Schweres lädt nur bei Bedarf: Widgets, 3D-Modelle (`car` 1,1 MB, `ducky` 394 kB), das Engineering-Overlay (62 kB) und die MediaPipe-WASM (11,8 MB) sind eigene Chunks.
+- Schweres lädt nur bei Bedarf: Widgets, 3D-Modelle (`car` 1,1 MB, `ducky` 394 kB), das (ausgeblendete) Engineering-Overlay (62 kB) und die MediaPipe-WASM (11,8 MB) sind eigene Chunks.
 - Fremddienste nur nach Einwilligung; die API-Proxys halten GitHub aus dem Browser des Besuchers heraus und brauchen keine Secrets.
 - Mobile-Probleme gezielt gelöst: Startup-Gate, `100vh`-Probe, ein gemeinsamer Ticker.
 - Drittanbieter-Lizenzen sind in `NOTICE.md` vollständig aufgeführt, inklusive Modelle und Dienste.
@@ -70,7 +70,7 @@ Auf der Legacy-Seite steht sie als „die ruhigere Variante“ neben der lauten 
 - `FORCE_MOTION_EVERYWHERE = true` in `main.ts` ignoriert `prefers-reduced-motion` für alle Besucher.
 - LITE und Sprache werden beim Laden entschieden; Breakpoint- oder Sprachwechsel bedeuten einen Reload.
 - Keine Tests, kein CI, keine Security-Header oder CSP in `vercel.json`; die einzige Prüfung ist `npm run build` (`tsc` + Vite). Die API-`fetch`-Aufrufe haben kein Timeout, die Parser hängen am HTML/SVG-Markup von GitHub.
-- Folgen der Aufteilung: `/links` im Footer und das YourBrand-iframe (`/yourbrand/` in `facet-overlay.ts`) zeigen auf Pfade, die es in diesem Deploy nicht gibt (404). `/api/hours` wird von dieser Seite derzeit nicht abgefragt. `lessLab` ist eine vollständige Kopie von `main.ts` und läuft auseinander.
+- `/api/hours` wird von dieser Seite derzeit nicht abgefragt. `lessLab` ist eine vollständige Kopie von `main.ts` und läuft auseinander.
 - Die CheerpJ-stdin-Brücke greift in Interna der Laufzeit ein und muss bei jedem Versionssprung neu getestet werden; `grundlagen.jar` lässt sich aus diesem Repo nicht neu bauen.
 
 ## Lokal starten
