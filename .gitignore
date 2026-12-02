@@ -37,3 +37,5 @@ tools/.cache/
 
 # local font picker (src/dev/font-tool.ts, dev only): personal-use/trial fonts, never in git
 dev-fonts/
+.vercel
+.env*
