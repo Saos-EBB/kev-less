@@ -118,7 +118,7 @@ export function initLegalOverlay(lenis: Lenis) {
     isOpen = Boolean(active);
 
     document.documentElement.classList.toggle("legal-open", isOpen);
-    document.title = active ? `${ROUTES.find((r) => r.hash === active)!.title} — Kevin Schaberl` : siteTitle;
+    document.title = active ? `${ROUTES.find((r) => r.hash === active)!.title} | KevinSchaberl | SAØSGØNE` : siteTitle;
 
     for (const [hash, panel] of panels) {
       const isActive = hash === active;
