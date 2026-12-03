@@ -309,7 +309,7 @@ const texts: Record<string, CardText> = {
     ],
     what: "Oskalizer takes over an external keyboard and the mouse exclusively, shows everything full screen and leaves the system alone — the only way out is holding Esc for five seconds. The modes grew with my son. At first every key press was simply a colorful blob on a dark background, in three styles (ink, orbs, goo), with no link between key and picture. As he got older, animal mode arrived: every key shows its character big, A to Z with an animal next to it, a voice says “A wie Affe” and makes the animal sound, digits are read out. Ctrl+Shift+D switches to typing mode: the letters stay on screen as text, space makes gaps between words, and Enter reads out what he wrote.",
     meta: "Solo · started September 2026, rebuilt October 2026 · for my son",
-    links: ["GitHub (private)", "no live widget (runs locally on Linux)"],
+    links: ["GitHub (public)", "no live widget (runs locally on Linux)"],
     decisions: [
       "Keyboard and mouse grabbed exclusively (evdev) — no key press reaches the system, the only exit is five seconds of Esc",
       "Grown with him instead of added to: the blobs went once letters and animals were more exciting",
@@ -323,7 +323,7 @@ const texts: Record<string, CardText> = {
     kind: "Load-testing tool",
     learnGoal: "Know instead of guess how much YourBrand can take — and learn where a backend really buckles under load.",
     claim: "Measures where a backend buckles — with my own C++ load generator, no libraries.",
-    points: ["My own load generator in C++17: fixed rate, epoll, keep-alive, no libraries", "Weighted user mix across a catalogue of 200 YourBrand endpoints, 101 of them under load", "“check” as a rule before every bigger change: passes only with no 5xx and every p95 budget met"],
+    points: ["My own load generator in C++17: fixed rate, epoll, keep-alive, no libraries", "Weighted user mix across a catalogue of 198 YourBrand endpoints, 100 of them under load", "“check” as a rule before every bigger change: passes only with no 5xx and every p95 budget met"],
     what: "It started at the end of July as a Bash script in the YourBrand repo: many workers, each its own process running curl. At around 75 requests per second my own machine hit its limit, not the app. So I wrote a load generator in C++: a few threads, each with its own epoll loop over many keep-alive connections, nothing but the standard library and Linux syscalls. In October I pulled the whole thing out of YourBrand: a general engine that knows nothing about the app, and swappable targets that describe how to talk to an app (address, login, test users, endpoints). There are two targets right now, YourBrand and the shop. Plus a dashboard and a UI for the generator with throughput, p50/p95 and status codes per second. Latest run against YourBrand: 1,200 requests per second clean, 1,300 slower but without collapsing, all on my laptop.",
     meta: "Solo · part of YourBrand since July 2026, standalone since October 2026 · ~1,300 lines of C++",
     links: ["GitHub (private)", "no live widget (runs locally against my own stack)"],

@@ -602,7 +602,7 @@ const cards: ProjectCard[] = [
       ["Tippen", "Strg+Umschalt+D: Buchstaben bleiben als Text stehen, die Leertaste macht Abstände, Enter liest vor."],
     ],
     meta: "Solo · September 2026 begonnen, Oktober 2026 umgebaut · für meinen Sohn",
-    links: [{ label: "GitHub (privat)" }, { label: "kein Live-Widget (läuft lokal unter Linux)" }],
+    links: [{ label: "GitHub (öffentlich)", href: "https://github.com/Saos-EBB/oskalizer" }, { label: "kein Live-Widget (läuft lokal unter Linux)" }],
     decisions: [
       "Tastatur und Maus exklusiv gegrabbt (evdev) — kein Tastendruck erreicht das System, Beenden nur mit fünf Sekunden Esc",
       "Mitgewachsen statt ergänzt: die Kleckse sind raus, als Buchstaben und Tiere spannender wurden",
@@ -627,7 +627,7 @@ const cards: ProjectCard[] = [
     claim: "Misst, wo ein Backend einknickt — mit einem eigenen C++-Lastgenerator ohne Libraries.",
     points: [
       "Eigener Lastgenerator in C++17: feste Rate, epoll, keep-alive, keine Libraries",
-      "Gewichteter Nutzer-Mix über einen Katalog von 200 YourBrand-Endpunkten, 101 davon unter Last",
+      "Gewichteter Nutzer-Mix über einen Katalog von 198 YourBrand-Endpunkten, 100 davon unter Last",
       "„check“ als Regel vor jeder größeren Änderung: bestanden nur ohne 5xx und in jedem p95-Budget",
     ],
     what: "Angefangen hat es Ende Juli als Bash-Skript im YourBrand-Repo: viele Worker, jeder ein eigener Prozess mit curl. Bei etwa 75 Requests pro Sekunde war mein eigener Rechner am Limit, nicht die App. Also habe ich einen Lastgenerator in C++ geschrieben: wenige Threads, jeder mit einer eigenen epoll-Schleife über viele keep-alive-Verbindungen, nur Standardbibliothek und Linux-Syscalls. Im Oktober habe ich das Ganze aus YourBrand herausgelöst: eine allgemeine Engine, die nichts über die App weiß, und austauschbare Ziele, die beschreiben, wie eine App angesprochen wird (Adresse, Login, Test-User, Endpunkte). Aktuell gibt es zwei Ziele, YourBrand und den Shop. Dazu ein Dashboard und eine UI für den Generator mit Durchsatz, p50/p95 und Statuscodes pro Sekunde. Letzte Messung gegen YourBrand: 1.200 Requests pro Sekunde sauber, 1.300 langsamer, aber ohne Kollaps, alles auf meinem Laptop.",
